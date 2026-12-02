@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface Health {
   graft?: { ok: boolean; consultants?: number; _transport?: { roundtrip_ms: number } };
@@ -126,6 +127,9 @@ export function Hero({ health }: { health: Health | null }) {
               <a href="#workspace" onClick={() => window.dispatchEvent(new CustomEvent("goto-tab", { detail: "agent" }))} className="rounded-lg border border-line-strong px-5 py-3 text-sm font-semibold text-ink hover:bg-surface-2">
                 Ask Claude via MCP
               </a>
+              <Link href="/tutorial" className="rounded-lg px-4 py-3 text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">
+                Visual tutorial: why Qdrant for this
+              </Link>
             </motion.div>
           </div>
 

@@ -187,7 +187,7 @@ export function UnderTheHood() {
   );
 }
 
-function CopyBtn({ text }: { text: string }) {
+export function CopyBtn({ text }: { text: string }) {
   const [ok, setOk] = useState(false);
   return (
     <button
@@ -204,7 +204,7 @@ function CopyBtn({ text }: { text: string }) {
 }
 
 /** Minimal token colouring: comments, strings, keywords. */
-function highlight(code: string) {
+export function highlight(code: string) {
   const re = /(#[^\n]*|\/\/[^\n]*|"""[\s\S]*?"""|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:class|def|return|import|from|public|static|void|const|await|var|using|new|throws|String|int|bool|str|float)\b|@\w+)/g;
   const parts: React.ReactNode[] = [];
   let last = 0;

@@ -128,11 +128,22 @@ scripts/
   gateway.sh                    ← how Gateway is launched (types filter, init method, CORS)
   seed.py                       ← create collection + indexes, embed + upload roster
   refresh-graft.sh              ← re-vendor the TS graft after changing the Python API
+  build_tutorial_data.py        ← precomputes the /tutorial page's numbers from live queries
   smoke.py                      ← end-to-end check: UI API → graft/MCP → Gateway → Python → Qdrant
 web/                            ← Next.js 16 UI (matchmaker, team builder, market intel, agent + MCP console)
 consumers/java · consumers/dotnet
 docs/                           ← blog post draft, Office Hours demo runbook, sales brief
 tests/                          ← pytest: unit (filters, parsing) + integration (live Qdrant)
+```
+
+## Visual tutorial (`/tutorial`)
+
+`http://localhost:3000/tutorial` is a tutorial page in the style of the qdrant.tech tutorials: it should explain why Qdrant fits the task from the graphics alone, with the text and code as backup. Sections: a live comparison of three approaches (search then filter, filtered vector search, the composed query), three problem cards, three "how it works" diagrams, and six build steps.
+
+Every number on the page is real. `scripts/build_tutorial_data.py` runs each scenario and every on/off combination of its constraints against the seeded sample roster and writes `web/src/data/tutorial.json`, so the page needs no backend and can be ported to the docs site as-is. Rerun it after changing the data or the query:
+
+```bash
+uv run python scripts/build_tutorial_data.py
 ```
 
 ## How the Qdrant query works

@@ -72,5 +72,23 @@ s, r = call("/api/mcp/call", {"name": "find_candidates", "arguments": {
     "max_day_rate": 1600, "min_clearance": "baseline", "available_by": "", "languages": "", "limit": 3}})
 check("MCP tools/call find_candidates", len((r.get("result") or {}).get("results", [])) == 3, f"{r.get('took_ms')} ms")
 
+# Visual tutorial: page renders, and its precomputed numbers still match the live query
+try:
+    with urllib.request.urlopen(BASE + "/tutorial", timeout=120) as resp:
+        page_ok = resp.status == 200 and b"Constraint-Aware Matching" in resp.read()
+except Exception:
+    page_ok = False
+check("tutorial page renders", page_ok)
+from pathlib import Path  # noqa: E402
+tut = json.loads((Path(__file__).resolve().parents[1] / "web/src/data/tutorial.json").read_text())
+d = tut["scenarios"][0]
+stored = [x["id"] for x in d["combos"][",".join(d["keys"])]["c"]["slots"]]
+s, r = call("/api/search", {"query": d["query"], "skills": d["skills"], "city": d["city"], "radiusKm": d["radius_km"],
+                            "remoteOk": d["remote_ok"], "maxDayRate": d["constraints"]["rate"],
+                            "minClearance": d["constraints"]["clearance"], "availableBy": d["constraints"]["availability"],
+                            "languages": [], "limit": 10})
+live = [c["id"] for c in r.get("results", [])]
+check("  tutorial data matches live query", live == stored, "rerun scripts/build_tutorial_data.py if this fails")
+
 print(f"\n{sum(checks)}/{len(checks)} checks passed")
 sys.exit(0 if all(checks) else 1)
