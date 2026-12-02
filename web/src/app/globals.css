@@ -157,3 +157,110 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-weight: 600;
   margin: 0.6em 0 0.3em;
 }
+
+/* Blog article (rendered from docs/blog-post.md) */
+.blog-prose {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #c9cedb;
+}
+.blog-prose > * + * {
+  margin-top: 1.1em;
+}
+.blog-prose h2 {
+  margin-top: 2.2em;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+.blog-prose h3 {
+  margin-top: 1.8em;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+.blog-prose a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
+.blog-prose a:hover {
+  color: var(--red-light);
+}
+.blog-prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.3em;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li + li {
+  margin-top: 0.45em;
+}
+.blog-prose li::marker {
+  color: var(--red);
+}
+.blog-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--text);
+}
+.blog-prose pre {
+  overflow-x: auto;
+  background: #0e1420;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  scrollbar-width: thin;
+}
+.blog-prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+.blog-prose figure {
+  margin: 2em 0;
+}
+.blog-prose figure img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.blog-prose figcaption {
+  margin-top: 0.7em;
+  font-size: 14px;
+  color: var(--text-3);
+  text-align: center;
+}
+.blog-prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 2.5em 0;
+}
+mark.placeholder {
+  background: rgba(255, 152, 0, 0.16);
+  color: #ffc266;
+  border: 1px dashed rgba(255, 152, 0, 0.6);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}

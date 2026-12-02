@@ -11,7 +11,7 @@ Ask an agent to *"find a SECRET-cleared RAG engineer within 400 km of Copenhagen
 
 The fix isn't a smarter agent. It's a better tool: one typed business method that applies every constraint inside the search engine and returns ranked, explainable results. This post shows how to build that tool once in Python on Qdrant, and how Graftcode Gateway publishes it as an MCP tool for agents and as a native package for Java and .NET, without writing an MCP server or an API layer.
 
-The full sample is on GitHub: `[REPO URL]`.
+The full sample is on GitHub: [github.com/manas95826/partner-matchmaker](https://github.com/manas95826/partner-matchmaker).
 
 ## From store-and-find to business tools
 
@@ -71,6 +71,18 @@ That is what composable retrieval means in practice: the primitives are chosen p
 
 Every response includes an `explain` block that lists the pipeline stages and filters that ran. Agents can cite it when they justify a recommendation, and engineers can debug relevance without guessing.
 
+## Why it matters: the numbers on the sample data
+
+The sample includes a visual tutorial page (`/tutorial`) that runs the same request three ways against the 640-profile sample bench and compares the top 10 of each:
+
+- **Search, then let the agent filter.** For a Kubernetes platform role in Berlin (≤ €1,300 a day, within 300 km, German speaker), 9 of the 10 closest profiles break at least one rule. To collect 10 people it can actually propose, the agent would have to read 289 results.
+- **Vector search with the filter inside Qdrant.** Every result is valid, but ranking by meaning alone misses exact tool names: for a zero-trust architecture role, the top 10 hold 73% of the requested skills.
+- **The composed query.** Same filter, plus BM25 keywords and formula rescoring: every result is valid and skill coverage rises to 87%.
+
+![Three approaches side by side: green rows meet every rule, red rows break one](../web/public/blog/tutorial-demo.png)
+
+These figures come from `scripts/build_tutorial_data.py`, which runs the real queries on the synthetic sample data. They show how each approach behaves, not benchmark results.
+
 ## The tool layer: Graftcode Gateway
 
 Here's the part teams usually spend weeks on: wrapping the service in an MCP server, then an HTTP API, then client SDKs for the Java and .NET services that also need it. With Graftcode, it's a launch command:
@@ -98,8 +110,9 @@ That matters for enterprises whose AI stack is Python but whose core systems are
 
 The sample includes a Next.js UI that calls the service through the TypeScript graft: live hybrid search with filters, an animated view of each Qdrant stage, a team builder, market analytics, and a chat panel where Claude discovers the Gateway's MCP tools at runtime and calls them.
 
-`[SCREENSHOT: matchmaker with pipeline panel]`
-`[SCREENSHOT: Claude staffing a team through MCP tool calls]`
+![The matchmaker: live hybrid search with filters, and the "What Qdrant did" panel listing each stage](../web/public/blog/matchmaker.png)
+
+![The MCP tool console: tools discovered live from the Gateway, and an assemble_team call over JSON-RPC](../web/public/blog/mcp-console.png)
 
 On a laptop (Apple Silicon, local Qdrant 1.20.3, 640 synthetic profiles), a warm `find_candidates` call took roughly 30 to 60 ms through the TypeScript graft and under 200 ms end to end through MCP; most of that time is query embedding. These are illustrative numbers from a development machine, not a benchmark.
 
@@ -115,7 +128,7 @@ A few things we learned while building this, which apply to any agent tool:
 ## Try it
 
 ```bash
-git clone [REPO URL] && cd graftcode-qdrant-talent
+git clone https://github.com/manas95826/partner-matchmaker.git && cd partner-matchmaker
 ./scripts/setup.sh && ./scripts/dev.sh
 claude mcp add --transport http talent http://localhost:8090/mcp
 ```
