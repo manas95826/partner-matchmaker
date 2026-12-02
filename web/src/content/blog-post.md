@@ -1,8 +1,8 @@
 ---
 title: "Give Your Agents Real Business Tools, Backed by Qdrant"
 subtitle: "Typed, filtered retrieval tools for agents and any backend language, with Graftcode Gateway and Qdrant 1.20"
-authors: "[Qdrant author], [Graftcode author]"
-status: DRAFT for joint review
+authors: "Manas Chopra"
+role: "DevRel & Community, Qdrant"
 ---
 
 # Give Your Agents Real Business Tools, Backed by Qdrant
@@ -133,10 +133,8 @@ git clone https://github.com/manas95826/partner-matchmaker.git && cd partner-mat
 claude mcp add --transport http talent http://localhost:8090/mcp
 ```
 
-Then ask Claude to staff a project. Join us at `[DATE]` Discord Office Hours, where we'll build a new tool live and watch an agent pick it up without a restart.
+Then ask Claude to staff a project.
 
 ---
 
 *About Qdrant:* Qdrant is a high-performance, composable vector search engine built in Rust for production-grade semantic, hybrid, and agentic workloads. Engineers combine retrieval primitives (dense and sparse vectors, metadata filters, multi-vector representations, and custom scoring) with explicit control over ranking, indexing, latency, and relevance trade-offs. Qdrant delivers predictable, low-tail latency at billion-scale across cloud, hybrid, on-premises, and edge deployments.
-
-*About Graftcode:* `[GRAFTCODE BOILERPLATE: CONFIRM WITH GRAFTCODE]`

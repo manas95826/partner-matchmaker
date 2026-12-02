@@ -84,13 +84,8 @@ export default function BlogPage() {
         {meta.subtitle && <p className="mt-5 text-[20px] leading-relaxed text-ink-2">{meta.subtitle}</p>}
         {meta.authors && (
           <p className="mt-6 border-b border-line pb-8 text-[14px] text-ink-3">
-            By{" "}
-            {meta.authors.split(/,\s*/).map((a, i) => (
-              <span key={a}>
-                {i > 0 && ", "}
-                {/^\[.*\]$/.test(a) ? <mark className="placeholder">{a}</mark> : <span className="text-ink-2">{a}</span>}
-              </span>
-            ))}
+            By <span className="font-semibold text-ink-2">{meta.authors}</span>
+            {meta.role && <span> · {meta.role}</span>}
           </p>
         )}
         <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: html }} />
