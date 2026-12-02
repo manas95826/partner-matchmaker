@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Qdrant brand tokens (dark-first) */
+:root {
+  --bg: #0b0f19;
+  --surface-1: #111824;
+  --surface-2: #141a2a;
+  --surface-8: #212635;
+  --text: #f0f3fa;
+  --text-2: #8f96ab;
+  --text-3: #656b7f;
+  --border: #2a3042;
+  --border-strong: #4e5366;
+  --red: #dc244c;
+  --red-hover: #cc1845;
+  --red-dark: #9e0d38;
+  --red-light: #ff8792;
+  --violet: #6047ff;
+  --violet-light: #c2c5ff;
+  --teal: #009688;
+  --blue: #03a9f4;
+  --orange: #ff9800;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-8: var(--surface-8);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-red: var(--red);
+  --color-red-hover: var(--red-hover);
+  --color-red-dark: var(--red-dark);
+  --color-red-light: var(--red-light);
+  --color-violet: var(--violet);
+  --color-violet-light: var(--violet-light);
+  --color-teal: var(--teal);
+  --color-blue: var(--blue);
+  --color-orange: var(--orange);
+  --font-sans: var(--font-mona), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle dot-grid texture, a Qdrant pattern */
+.dot-grid {
+  background-image: radial-gradient(rgba(240, 243, 250, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgba(220, 36, 76, 0.18), transparent 70%),
+    radial-gradient(50% 50% at 85% 10%, rgba(96, 71, 255, 0.18), transparent 70%);
+}
+
+.gradient-line {
+  background: linear-gradient(90deg, var(--red), var(--violet));
+}
+
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+input[type="range"] {
+  accent-color: var(--red);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flow-dash {
+  stroke-dasharray: 4 8;
+  animation: dash 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-1) 0%, var(--surface-2) 50%, var(--surface-1) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash,
+  .skeleton {
+    animation: none;
+  }
+}
+
+.prose-agent p {
+  margin: 0 0 0.6em;
+}
+.prose-agent ul,
+.prose-agent ol {
+  margin: 0.2em 0 0.7em 1.2em;
+}
+.prose-agent ul {
+  list-style: disc;
+}
+.prose-agent ol {
+  list-style: decimal;
+}
+.prose-agent li {
+  margin: 0.15em 0;
+}
+.prose-agent strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.prose-agent code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.prose-agent h3,
+.prose-agent h4 {
+  font-weight: 600;
+  margin: 0.6em 0 0.3em;
+}

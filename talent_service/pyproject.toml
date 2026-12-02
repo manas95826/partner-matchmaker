@@ -1,0 +1,8 @@
+[project]
+name = "talent-service"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Typed consultant-matching tools on Qdrant hybrid search, hosted by Graftcode Gateway"
+dependencies = [
+    "qdrant-client[fastembed]>=1.20.0",
+]

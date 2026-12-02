@@ -1,0 +1,31 @@
+# local binaries & data (scripts/setup.sh downloads them)
+.qdrant-bin/
+.qdrant-data/
+.gg-bin/
+.tools/
+.graftcode/
+talent_service/.graftcode/
+
+# logs
+*.log
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# web
+web/node_modules/
+web/.next/
+web/.env.local
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+
+# consumers
+consumers/java/target/
+consumers/dotnet/bin/
+consumers/dotnet/obj/
+consumers/dotnet/nuget.config
+
+.DS_Store

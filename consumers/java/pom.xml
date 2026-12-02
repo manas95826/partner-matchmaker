@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>staffing-desk</artifactId>
+  <version>1.0.0</version>
+  <description>A Java service calling the Python/Qdrant TalentMatching service through a Graftcode graft. No REST client, no OpenAPI.</description>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Printed by Graftcode Gateway on startup (Vision shows it too). run.sh fills it in from gateway.log. -->
+    <graft.repo>https://grft.dev/maven2/REPLACE_ME__free</graft.repo>
+    <graft.artifact>talent-service_bbfaf9</graft.artifact>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>graftcode</id>
+      <url>${graft.repo}</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>graft.pypi</groupId>
+      <artifactId>${graft.artifact}</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.1</version>
+        <configuration>
+          <mainClass>demo.StaffingDesk</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
